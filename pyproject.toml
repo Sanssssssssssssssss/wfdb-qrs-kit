@@ -1,0 +1,113 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wfdb-qrs-kit"
+version = "0.1.0"
+description = "Robust Python wrappers and setup utilities for WFDB-compatible ECG QRS detectors."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Sanssssssssssssssss" }
+]
+keywords = ["ecg", "qrs", "wfdb", "physionet", "wqrs", "eplimited"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+dependencies = [
+  "numpy>=1.23",
+  "platformdirs>=4.0",
+  "wfdb>=4.1"
+]
+
+[project.optional-dependencies]
+bench = ["pytest-benchmark>=4.0"]
+dev = [
+  "build>=1.2",
+  "hatchling>=1.25",
+  "mypy>=1.10",
+  "pandas>=2.0",
+  "pre-commit>=3.7",
+  "pytest>=8.0",
+  "pytest-benchmark>=4.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "twine>=5.0"
+]
+docs = [
+  "mkdocs-material>=9.5",
+  "mkdocstrings[python]>=0.25"
+]
+pandas = ["pandas>=2.0"]
+test = [
+  "pandas>=2.0",
+  "pytest>=8.0",
+  "pytest-benchmark>=4.0",
+  "pytest-cov>=5.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/Sanssssssssssssssss/wfdb-qrs-kit"
+Documentation = "https://Sanssssssssssssssss.github.io/wfdb-qrs-kit/"
+Repository = "https://github.com/Sanssssssssssssssss/wfdb-qrs-kit"
+Issues = "https://github.com/Sanssssssssssssssss/wfdb-qrs-kit/issues"
+
+[project.scripts]
+wfdb-qrs-kit = "wfdb_qrs_kit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wfdb_qrs_kit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/docs",
+  "/examples",
+  "/benchmarks",
+  "/README.md",
+  "/LICENSE",
+  "/NOTICE",
+  "/pyproject.toml"
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+  "integration: requires real detector executables",
+  "stress: longer concurrency and repetition tests",
+  "alignment: golden-output checks against known detector behavior"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["wfdb_qrs_kit"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["wfdb.*"]
+ignore_missing_imports = true

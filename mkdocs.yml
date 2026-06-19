@@ -1,0 +1,23 @@
+site_name: wfdb-qrs-kit
+site_url: https://Sanssssssssssssssss.github.io/wfdb-qrs-kit/
+repo_url: https://github.com/Sanssssssssssssssss/wfdb-qrs-kit
+repo_name: Sanssssssssssssssss/wfdb-qrs-kit
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.instant
+    - content.code.copy
+nav:
+  - Home: index.md
+  - Detector Setup: detector-setup.md
+  - API Reference: api.md
+  - License Notes: license-notes.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            docstring_style: google

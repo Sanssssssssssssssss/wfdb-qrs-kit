@@ -1,0 +1,23 @@
+wfdb-qrs-kit third-party detector notice
+=======================================
+
+The Python package code, tests, and documentation in this repository are
+licensed under the MIT License.
+
+This package can discover, download, compile, or call external ECG QRS detector
+programs that are not authored by this project and are not relicensed by this
+project:
+
+- WFDB `wqrs.c`
+  - Upstream: https://physionet.org/files/wfdb/10.7.0/app/wqrs.c
+  - Header states GPL-2.0-or-later.
+  - Copyright (C) 1998-2010 Wei Zong.
+
+- EP Limited / Hamilton detector sources distributed through PhysioNet ECG-kit
+  - Upstream: https://physionet.org/files/ecgkit/1.0/common/eplimited/src/
+  - Headers state GNU Library General Public License, version 2 or later.
+  - Copyright notices include Patrick S. Hamilton and George B. Moody.
+
+The default PyPI package does not vendor these detector sources or binaries.
+`wfdb-qrs-kit install-detectors` records source URLs, checksums, build commands,
+and license notes in a local manifest so downstream users can audit provenance.
