@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/media/r-peaks.webp" width="100%" alt="A conceptual ECG trace on a blue grid shows two sets of detector markers aligned at four synthetic R peaks.">
+</p>
+
 # wfdb-qrs-kit
 
 Robust Python wrappers and setup utilities for WFDB-compatible ECG QRS detectors,
